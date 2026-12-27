@@ -16,7 +16,7 @@ public interface CarMapper {
     @Mapping(source = "img_url", target = "img_url")
     @Mapping(source = "brand", target = "brand")
     @Mapping(source = "color", target = "color")
-    @Mapping(source = "is_rented", target ="is_rented")
+    @Mapping(source = "rented", target = "rented")
     Car toCar(CarDto dto);
 
     @Mapping(source = "id", target = "car_id")
@@ -29,7 +29,7 @@ public interface CarMapper {
     @Mapping(source = "img_url", target = "img_url")
     @Mapping(source = "brand", target = "brand")
     @Mapping(source = "color", target = "color")
-    @Mapping(source = "is_rented", target ="is_rented")
+    @Mapping(source = "rented", target = "rented")
     CarDto toCarDto(Car car);
 
 

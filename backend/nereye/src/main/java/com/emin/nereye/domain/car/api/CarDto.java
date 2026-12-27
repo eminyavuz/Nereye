@@ -3,6 +3,7 @@ package com.emin.nereye.domain.car.api;
 import com.emin.nereye.domain.brand.impl.Brand;
 import com.emin.nereye.domain.color.impl.Color;
 import com.emin.nereye.enumeration.FuelType;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,7 +19,8 @@ public class CarDto {
     private int capacity;
     private String model;
     private int year;
-    private  boolean is_rented;
+    @JsonProperty("is_rented")
+    private boolean rented;
     private String img_url;
     private Brand brand;
     private Color color;

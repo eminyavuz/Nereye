@@ -1,7 +1,11 @@
 package com.emin.nereye.domain.car.impl;
 
+import com.emin.nereye.domain.brand.impl.Brand;
+import com.emin.nereye.domain.brand.impl.BrandRepository;
 import com.emin.nereye.domain.car.api.CarDto;
 import com.emin.nereye.domain.car.api.CarService;
+import com.emin.nereye.domain.color.impl.Color;
+import com.emin.nereye.domain.color.impl.ColorRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,12 +18,17 @@ import java.util.Optional;
 @Service
 public class CarServiceImpl implements CarService {
     private final CarMapper carMapper;
+    private final BrandRepository brandRepository;
+    private final ColorRepository colorRepository;
     private CarRepository carRepository;
 
     @Autowired
-    public CarServiceImpl(CarRepository carRepository, CarMapper carMapper) {
+    public CarServiceImpl(CarRepository carRepository, CarMapper carMapper,
+                          BrandRepository brandRepository, ColorRepository colorRepository) {
         this.carRepository = carRepository;
         this.carMapper = carMapper;
+        this.brandRepository = brandRepository;
+        this.colorRepository = colorRepository;
     }
 
     @Override
@@ -49,6 +58,8 @@ public class CarServiceImpl implements CarService {
     @Override
     @Transactional
     public CarDto save(CarDto car) {
+        // Always create a new car: an id from the client would overwrite a stored one
+        car.setCar_id(null);
         carRepository.save(carMapper.toCar(car));
         return car;
     }
@@ -63,10 +74,27 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
+    @Transactional
     public void update(CarDto dto) {
+        // Update the stored car: saving a car built from the DTO would drop its
+        // advertisement and, through orphan removal, the other cars of its brand and color
+        Car storedCar = findById(dto.getCar_id());
+        carMapper.updateCar(dto, storedCar);
+        storedCar.setBrand(findBrand(dto.getBrand()));
+        storedCar.setColor(findColor(dto.getColor()));
+        carRepository.save(storedCar);
+    }
 
-        carRepository.save(carMapper.toCar(dto));
+    private Brand findBrand(Brand brand) {
+        if (brand == null) return null;
+        return brandRepository.findById(brand.getId())
+                .orElseThrow(() -> new EntityNotFoundException("Marka bulunamadı"));
+    }
 
+    private Color findColor(Color color) {
+        if (color == null) return null;
+        return colorRepository.findById(color.getColor_id())
+                .orElseThrow(() -> new EntityNotFoundException("Renk bulunamadı"));
     }
 
     public CarDto getCar(int id) {

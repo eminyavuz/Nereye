@@ -44,7 +44,7 @@ public class CarController {
     }
 
     @PutMapping("/update")
-    public void updateCar(CarDto car) {
+    public void updateCar(@RequestBody CarDto car) {
         carService.update(car);
 
     }

@@ -25,8 +25,7 @@ public class Color {
                     CascadeType.DETACH,
                     CascadeType.REFRESH,
                     CascadeType.REMOVE,
-            },
-            orphanRemoval = true)
+            })
     private List<Car> cars;
 
 

@@ -72,6 +72,11 @@ public class AdServiceImpl implements AdService {
     @Override
     @Transactional
     public AdvertisementDto save(AdvertisementDto ad, int userId) {
+        // Always create a new advertisement and car: ids from the client would overwrite stored ones
+        ad.setAd_id(0);
+        if (ad.getCar() != null) {
+            ad.getCar().setCar_id(null);
+        }
         Advertisement advert = advertisementMapper.toAd(ad);
 
         User owner = userRepository.findById(userId)

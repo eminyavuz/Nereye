@@ -30,8 +30,7 @@ public class Brand {
             CascadeType.DETACH,
             CascadeType.REFRESH,
             CascadeType.REMOVE,
-    },
-            orphanRemoval = true)
+    })
     private List<Car> cars;
 
     // Constructors

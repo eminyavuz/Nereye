@@ -90,7 +90,8 @@ export const carService = {
   getById: (id) => api.get(`/car/get/${id}`),
   create: (carData) => api.post('/car/save', carData),
   update: (data) => api.put('/car/update', data),
-  delete: (id) => api.delete(`/car/delete/${id}`)
+  delete: (id) => api.delete(`/car/delete/${id}`),
+  rent: (carData)=> api.put('/car/rent',carData)
 };
 
 export const brandService = {

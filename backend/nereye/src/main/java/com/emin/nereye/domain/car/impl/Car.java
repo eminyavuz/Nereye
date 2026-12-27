@@ -36,6 +36,8 @@ public class Car {
     private Integer year;
     @Column(name = "img_url")
     private String img_url;
+    @Column(name = "is_rented")
+    private  boolean isRented;
     @ManyToOne(fetch = FetchType.EAGER, cascade =
             {
                     CascadeType.REFRESH,

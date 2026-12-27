@@ -58,18 +58,18 @@ public class AuthController {
                 String token = authHeader.substring(7);
                 System.out.println("AuthController - Token: " + token);
 
-                // Token'dan kullanıcı ID'sini ve rolünü al
+                
                 Integer userId = jwtService.extractUserId(token);
                 Integer userRole = jwtService.extractUserRole(token);
                 System.out.println("AuthController - User ID from token: " + userId);
                 System.out.println("AuthController - User Role from token: " + userRole);
 
                 if (userId != null) {
-                    // Kullanıcı bilgilerini veritabanından al
+                    
                     UserDto userDto = userService.findById(userId);
                     System.out.println("AuthController - User DTO from DB: " + userDto);
 
-                    // Eğer token'daki rol farklıysa, token'daki rolü kullan
+                    
                     if (userRole != null && userDto != null) {
                         userDto.setRole(com.emin.nereye.enumeration.Role.fromValue(userRole));
                         System.out.println("AuthController - Updated role from token: " + userDto.getRole());

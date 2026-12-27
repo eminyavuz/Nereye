@@ -18,6 +18,7 @@ public class CarDto {
     private int capacity;
     private String model;
     private int year;
+    private  boolean is_rented;
     private String img_url;
     private Brand brand;
     private Color color;

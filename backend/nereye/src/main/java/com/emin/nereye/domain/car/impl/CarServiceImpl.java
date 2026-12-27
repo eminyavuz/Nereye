@@ -54,6 +54,13 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
+    public CarDto rent(CarDto car) {
+        car.set_rented(true);
+        carRepository.save(carMapper.toCar(car));
+        return car;
+    }
+
+    @Override
     public void update(CarDto dto) {
 
         carRepository.save(carMapper.toCar(dto));

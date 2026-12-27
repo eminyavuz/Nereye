@@ -37,6 +37,12 @@ public class CarController {
         return cars;
     }
 
+    @PutMapping("/rent")
+    public  CarDto rent(@RequestBody CarDto car)
+    {
+        return  carService.rent(car);
+    }
+
     @PutMapping("/update")
     public void updateCar(CarDto car) {
         carService.update(car);

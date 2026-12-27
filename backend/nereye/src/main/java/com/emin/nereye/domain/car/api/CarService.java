@@ -13,6 +13,8 @@ public interface CarService {
 
     CarDto save(CarDto car);
 
+    CarDto rent(CarDto car);
+
     void update(CarDto dto);
 
     CarDto getCar(int id);

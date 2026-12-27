@@ -16,11 +16,12 @@ services:
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
+    env_file:
+      - ../.env
     environment:
       - SPRING_PROFILES_ACTIVE=prod
       - SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/rent
       - SPRING_DATASOURCE_USERNAME=springstudent
-      - SPRING_DATASOURCE_PASSWORD=springstudent
     #depends_on:
       #- db
     networks:
@@ -31,8 +32,8 @@ services:
    # environment:
     #  - MYSQL_DATABASE=rent
     #  - MYSQL_USER=springstudent
-    #  - MYSQL_PASSWORD=springstudent
-    #  - MYSQL_ROOT_PASSWORD=root
+    #  - MYSQL_PASSWORD=${DB_PASSWORD}
+    #  - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
     #ports:
     #  - "3306:3306"
     

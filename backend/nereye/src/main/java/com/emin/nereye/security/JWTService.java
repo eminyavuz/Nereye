@@ -4,6 +4,7 @@ import com.emin.nereye.domain.user.impl.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -16,11 +17,8 @@ import java.util.function.Function;
 @Service
 
 public class JWTService {
-    private String secretkey = "mySecretKey123456789012345678901234567890123456789012345678901234567890";
-
-    public JWTService() {
-        // Sabit secret key kullanıyoruz
-    }
+    @Value("${security.jwt.secret-key}")
+    private String secretkey;
 
     public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();

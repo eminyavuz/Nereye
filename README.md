@@ -77,7 +77,8 @@ Runs on http://localhost:3000
 
 
 **Database Setup**
--Update application.properties with your MySQL credentials.
+-Copy `.env.example` to `.env` in the repository root and fill in your MySQL password and a JWT secret. The backend and both Docker Compose files read it, and Git ignores it.
+-Set your MySQL username and URL in application.properties if they differ.
 -Run schema migrations automatically handled by Spring JPA (or import provided SQL scripts if any).
 
 
